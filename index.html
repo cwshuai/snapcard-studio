@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapCard Studio — Turn Notes & Threads into High-CTR Visual Cards</title>
+  <meta name="description" content="Free 1-click visual card & carousel maker for X (Twitter) and LinkedIn creators. Clean typography, instant 2x PNG export, zero Figma needed." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">S</div>
+      <div>
+        <span class="brand-name">SnapCard Studio</span>
+        <span class="badge-free" id="planBadge">FREE</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn-ghost" id="openLicenseBtn">Have a Pro Key?</button>
+      <a class="btn-pro" id="buyProLink" href="https://wshuai4.gumroad.com/l/snapcard-pro" target="_blank" rel="noopener">Unlock Pro — $9 Lifetime</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Controls -->
+    <section class="panel controls">
+      <div class="control-group">
+        <label for="cardTag">Eyebrow Tag (Optional)</label>
+        <input id="cardTag" type="text" value="AI WORKFLOW TIP" maxlength="40" placeholder="e.g. BUILD IN PUBLIC" />
+      </div>
+
+      <div class="control-group">
+        <label for="cardTitle">Headline</label>
+        <input id="cardTitle" type="text" value="Stop writing walls of text on X." maxlength="90" placeholder="Punchy headline..." />
+      </div>
+
+      <div class="control-group">
+        <label for="cardBody">Body / Key Takeaways</label>
+        <textarea id="cardBody" rows="6" placeholder="Write 2–4 crisp lines or bullet points...">Visual cards get 3x more bookmarks than plain text tweets.
+
+• Lead with one sharp takeaway
+• Keep generous whitespace
+• Export crisp 2x PNG in 1 click</textarea>
+      </div>
+
+      <div class="row-2">
+        <div class="control-group">
+          <label for="authorName">Author / Brand</label>
+          <input id="authorName" type="text" value="Alex Chen" maxlength="32" />
+        </div>
+        <div class="control-group">
+          <label for="authorHandle">Handle</label>
+          <input id="authorHandle" type="text" value="@alexbuilds" maxlength="32" />
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Aspect Ratio</label>
+        <div class="segmented" id="ratioGroup">
+          <button type="button" class="seg active" data-ratio="16:9">16:9 X Post</button>
+          <button type="button" class="seg" data-ratio="1:1">1:1 Square</button>
+          <button type="button" class="seg" data-ratio="4:5">4:5 LinkedIn</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Theme <span class="hint">(🔒 = Pro)</span></label>
+        <div class="theme-grid" id="themeGrid"></div>
+      </div>
+
+      <div class="control-group pro-toggle-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="hideWatermark" />
+          <span>Remove subtle watermark <span class="pro-pill">PRO</span></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Right Preview & Export -->
+    <section class="panel preview-pane">
+      <div class="preview-header">
+        <span class="preview-label">Live 2x Retina Preview</span>
+        <span class="preview-dims" id="dimsLabel">1600 × 900 px</span>
+      </div>
+
+      <div class="canvas-stage">
+        <canvas id="cardCanvas"></canvas>
+      </div>
+
+      <div class="export-bar">
+        <button class="btn-primary" id="downloadPngBtn">Download Crisp PNG</button>
+        <button class="btn-secondary" id="copyPngBtn">Copy Image to Clipboard</button>
+        <span class="status-toast" id="statusToast"></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pro License Modal -->
+  <div class="modal-backdrop hidden" id="licenseModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Unlock SnapCard Pro ($9 Lifetime)</h3>
+        <button class="close-btn" id="closeModalBtn">×</button>
+      </div>
+      <p class="modal-desc">
+        Remove the watermark, unlock all 8 premium studio themes, and support an indie maker. One-time payment — no subscriptions.
+      </p>
+      <ul class="pro-perks">
+        <li>✓ Zero watermark on all exports</li>
+        <li>✓ 8 Studio Themes (Dark Glass, Terminal, Editorial Paper, Sunset, Emerald...)</li>
+        <li>✓ Instant 2x Retina PNG download & clipboard copy</li>
+      </ul>
+      <div class="control-group">
+        <label for="licenseKeyInput">Enter Gumroad License Key</label>
+        <input id="licenseKeyInput" type="text" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="verifyKeyBtn">Activate Pro</button>
+        <a class="btn-secondary" id="modalBuyLink" href="https://wshuai4.gumroad.com/l/snapcard-pro" target="_blank" rel="noopener">Get License Key ($9)</a>
+      </div>
+      <p class="modal-msg" id="licenseMsg"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>Built for solo creators & indie hackers · 100% browser-side, your text never leaves your device.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
